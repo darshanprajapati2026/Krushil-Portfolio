@@ -85,18 +85,23 @@ button {
     font-size: 14px;
 }
 
-/* DASHBOARD PAGE */
+/* DASHBOARD PAGE - FULL SCREEN */
 
 .dashboard-container {
-    max-width: 950px;
-    margin: 20px auto;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
 }
 
 .dashboard-header {
+    width: 100%;
+    box-sizing: border-box;
     background: #174a7e;
     color: white;
-    padding: 25px;
-    border-radius: 8px;
+    padding: 25px 30px;
+    border-radius: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -156,6 +161,7 @@ button {
     .dashboard-header {
         align-items: flex-start;
         flex-direction: column;
+        padding: 20px;
     }
 
     .login-container {
@@ -454,7 +460,7 @@ button {
     background: #17243a;
     color: #ffffff;
     min-height: 100vh;
-    padding: 20px 15px;
+    padding: 25px 15px;
     box-sizing: border-box;
 }
 
@@ -511,7 +517,8 @@ button {
 .dashboard-main {
     flex: 1;
     min-width: 0;
-    padding: 20px;
+    width: calc(100% - 250px);
+    padding: 25px 30px;
     box-sizing: border-box;
     background: #f4f6f9;
 }
@@ -524,6 +531,7 @@ button {
 .dashboard-content {
     width: 100%;
     box-sizing: border-box;
+    margin-top: 20px;
 }
 
 /* ==============================
