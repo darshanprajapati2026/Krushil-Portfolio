@@ -377,25 +377,53 @@ button {
 
 /* CUSTOMER SUMMARY - HORIZONTAL LAYOUT */
 
+/* ==============================
+   CUSTOMER SUMMARY CARDS
+============================== */
+
 .customer-summary {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .customer-summary .summary-card {
-    flex: 1;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 25px 20px;
     min-width: 0;
+    min-height: 130px;
     text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.customer-summary .summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.customer-summary .summary-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.customer-summary .summary-card h2 {
+    color: #174a7e;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
 }
 
 /* RESPONSIVE LAYOUT */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .customer-summary {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 }
 
@@ -454,14 +482,25 @@ button {
     min-height: 100vh;
 }
 
+/* FIXED LEFT SIDEBAR */
+
 .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
     width: 250px;
-    min-width: 250px;
+    height: 100vh;
+    min-height: 100vh;
+
     background: #17243a;
     color: #ffffff;
-    min-height: 100vh;
+
     padding: 25px 15px;
     box-sizing: border-box;
+
+    overflow-y: auto;
+    z-index: 1000;
 }
 
 .sidebar-header {
@@ -514,12 +553,16 @@ button {
    DASHBOARD MAIN CONTENT
 ============================== */
 
+/* MAIN CONTENT BESIDE FIXED SIDEBAR */
+
 .dashboard-main {
-    flex: 1;
-    min-width: 0;
+    margin-left: 250px;
     width: calc(100% - 250px);
+    min-width: 0;
+
     padding: 25px 30px;
     box-sizing: border-box;
+
     background: #f4f6f9;
 }
 
@@ -544,4 +587,108 @@ button {
 
 .admin-section.active {
     display: block;
+}
+
+/* ==============================
+   PROFESSIONAL SIDEBAR DESIGN
+============================== */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 15px 10px 25px;
+    border-bottom: 1px solid #35445a;
+    margin-bottom: 25px;
+}
+
+.sidebar-header h2 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sidebar-header p {
+    font-size: 13px;
+    color: #bdc8d8;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+}
+
+.sidebar-link {
+    padding: 14px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-link:hover {
+    background: #294568;
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.sidebar-link.active {
+    background: #1769aa;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* LOGOUT AT BOTTOM */
+
+#sidebarLogoutBtn {
+    margin-top: auto;
+    border-top: 1px solid #35445a;
+    border-radius: 0;
+    padding-top: 20px;
+}
+
+/* ==============================
+   DASHBOARD ANALYTICS CARDS
+============================== */
+
+.analytics-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.analytics-card h3 {
+    color: #263445;
+    font-size: 18px;
+    margin: 0 0 20px;
+}
+
+/* CHART CONTAINER */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+/* RESPONSIVE CHARTS */
+
+@media (max-width: 768px) {
+    .analytics-card {
+        padding: 18px;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
 }
