@@ -1,4 +1,6 @@
 const API_URL = "https://krushil-auth-system-1.onrender.com";
+// STORE ALL CUSTOMER ENQUIRIES
+let allEnquiries = [];
 
 // ADMIN LOGIN
 const loginForm = document.getElementById("adminLoginForm");
@@ -1146,6 +1148,27 @@ async function loadEnquiries(token) {
         }
 
         const enquiries = data.enquiries;
+        allEnquiries = enquiries;
+        // UPDATE ENQUIRY SUMMARY COUNTS
+
+        const totalEnquiries = enquiries.length;
+
+        const newEnquiries = enquiries.filter(
+            enquiry => enquiry.status === "new"
+        ).length;
+
+        const completedEnquiries = enquiries.filter(
+            enquiry => enquiry.status === "completed"
+        ).length;
+
+        document.getElementById("totalEnquiriesCount").textContent =
+            totalEnquiries;
+
+        document.getElementById("newEnquiriesCount").textContent =
+            newEnquiries;
+
+        document.getElementById("completedEnquiriesCount").textContent =
+            completedEnquiries;
 
         if (!enquiries || enquiries.length === 0) {
             enquiryTableBody.innerHTML = `
@@ -1157,31 +1180,7 @@ async function loadEnquiries(token) {
         }
 
         // DISPLAY ENQUIRIES
-        enquiryTableBody.innerHTML = enquiries.map(enquiry => {
-
-            const enquiryDate = enquiry.createdAt
-                ? new Date(enquiry.createdAt).toLocaleDateString("en-IN")
-                : "N/A";
-
-            return `
-                <tr>
-                    <td>${enquiry.name || "N/A"}</td>
-                    <td>${enquiry.email || "N/A"}</td>
-                    <td>${enquiry.phone || "N/A"}</td>
-                    <td>${enquiry.subject || "N/A"}</td>
-                    <td>${enquiry.message || "N/A"}</td>
-                    <td>${enquiryDate}</td>
-                    <td>${enquiry.status || "new"}</td>
-                    <td>
-    <button class="view-enquiry-btn"
-        onclick="viewEnquiry('${enquiry._id}')">
-    <i class="fas fa-eye"></i> View
-</button>
-</td>
-                </tr>
-            `;
-
-        }).join("");
+        renderEnquiries(enquiries);
 
     } catch (error) {
 
@@ -1260,6 +1259,193 @@ function closeEnquiryModal() {
 
 }
 
+// UPDATE ENQUIRY STATUS
+
+async function updateEnquiryStatus(enquiryId, newStatus) {
+
+    const token = sessionStorage.getItem("authToken");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/api/enquiries/${enquiryId}/status`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to update enquiry status.");
+        }
+
+        alert("Enquiry status updated successfully!");
+        loadEnquiries(token);
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error(error);
+
+    }
+}
+
+// DELETE ENQUIRY
+
+async function deleteEnquiry(enquiryId) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this enquiry?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    const token = sessionStorage.getItem("authToken");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/api/enquiries/${enquiryId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to delete enquiry.");
+        }
+
+        alert("Enquiry deleted successfully!");
+
+        loadEnquiries(token);
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error(error);
+
+    }
+}
+
+// RENDER ENQUIRIES IN TABLE
+
+function renderEnquiries(enquiries) {
+
+    const enquiryTableBody = document.getElementById("enquiriesTable");
+
+    if (!enquiries || enquiries.length === 0) {
+        enquiryTableBody.innerHTML = `
+            <tr>
+                <td colspan="8">No enquiries found.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    enquiryTableBody.innerHTML = enquiries.map(enquiry => {
+
+        const enquiryDate = enquiry.createdAt
+            ? new Date(enquiry.createdAt).toLocaleDateString("en-IN")
+            : "N/A";
+
+        return `
+            <tr>
+                <td>${enquiry.name || "N/A"}</td>
+                <td>${enquiry.email || "N/A"}</td>
+                <td>${enquiry.phone || "N/A"}</td>
+                <td>${enquiry.subject || "N/A"}</td>
+                <td>${enquiry.message || "N/A"}</td>
+                <td>${enquiryDate}</td>
+
+                <td>
+                    <select class="enquiry-status-select"
+                        onchange="updateEnquiryStatus('${enquiry._id}', this.value)">
+
+                        <option value="new" ${enquiry.status === "new" ? "selected" : ""}>New</option>
+                        <option value="contacted" ${enquiry.status === "contacted" ? "selected" : ""}>Contacted</option>
+                        <option value="completed" ${enquiry.status === "completed" ? "selected" : ""}>Completed</option>
+
+                    </select>
+                </td>
+
+                <td>
+                    <div class="enquiry-action-buttons">
+
+                        <button class="view-enquiry-btn"
+                            onclick="viewEnquiry('${enquiry._id}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+
+                        <button class="delete-enquiry-btn"
+                            onclick="deleteEnquiry('${enquiry._id}')">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+
+                    </div>
+                </td>
+            </tr>
+        `;
+
+    }).join("");
+}
+
+// SEARCH AND FILTER ENQUIRIES
+
+function filterEnquiries() {
+
+    const searchValue = document.getElementById("enquirySearch")
+        .value.toLowerCase().trim();
+
+    const statusValue = document.getElementById("enquiryStatusFilter")
+        .value;
+
+    const filteredEnquiries = allEnquiries.filter(enquiry => {
+
+        const matchesSearch =
+            (enquiry.name || "").toLowerCase().includes(searchValue) ||
+            (enquiry.email || "").toLowerCase().includes(searchValue) ||
+            (enquiry.phone || "").toLowerCase().includes(searchValue);
+
+        const matchesStatus =
+            statusValue === "all" || enquiry.status === statusValue;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    renderEnquiries(filteredEnquiries);
+}
+
+
+// SEARCH INPUT EVENT
+
+document.getElementById("enquirySearch").addEventListener(
+    "input",
+    filterEnquiries
+);
+
+
+// STATUS FILTER EVENT
+
+document.getElementById("enquiryStatusFilter").addEventListener(
+    "change",
+    filterEnquiries
+);
 
 
 

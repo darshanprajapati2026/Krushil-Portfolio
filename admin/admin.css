@@ -802,3 +802,217 @@ button {
 .view-enquiry-btn i {
     margin-right: 6px;
 }
+
+/* ENQUIRY STATUS DROPDOWN */
+
+.enquiry-status-select {
+    padding: 8px 12px;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #263445;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.enquiry-status-select:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+.enquiry-status-select:hover {
+    border-color: #1769aa;
+}
+
+/* DELETE ENQUIRY BUTTON */
+
+.delete-enquiry-btn {
+    background: #dc3545;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-left: 5px;
+}
+
+.delete-enquiry-btn:hover {
+    background: #b02a37;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+}
+
+.delete-enquiry-btn i {
+    margin-right: 6px;
+}
+
+/* ENQUIRY ACTION BUTTONS ALIGNMENT */
+
+.enquiry-action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 170px;
+}
+
+.enquiry-action-buttons button {
+    margin: 0;
+}
+
+/* ENQUIRY SUMMARY CARDS */
+
+.enquiry-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.enquiry-summary-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 25px 20px;
+    min-height: 130px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.enquiry-summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.enquiry-summary-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.enquiry-summary-card h2 {
+    color: #174a7e;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .enquiry-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ENQUIRY SEARCH & FILTER */
+
+.enquiry-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.enquiry-controls input,
+.enquiry-controls select {
+    padding: 12px 15px;
+    border: 1px solid #d1d9e0;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.enquiry-controls input {
+    flex: 1;
+    min-width: 0;
+}
+
+.enquiry-controls select {
+    width: 200px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.enquiry-controls input:focus,
+.enquiry-controls select:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+@media (max-width: 600px) {
+    .enquiry-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .enquiry-controls select {
+        width: 100%;
+    }
+}
+
+/* CUSTOMER SEARCH, FILTER & EXPORT */
+
+.customer-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.customer-controls input,
+.customer-controls select {
+    padding: 12px 15px;
+    border: 1px solid #d1d9e0;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.customer-controls input {
+    flex: 1;
+    min-width: 0;
+}
+
+.customer-controls select {
+    width: 200px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.customer-controls input:focus,
+.customer-controls select:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+.customer-controls button {
+    white-space: nowrap;
+    padding: 12px 18px;
+}
+
+@media (max-width: 768px) {
+    .customer-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .customer-controls input,
+    .customer-controls select,
+    .customer-controls button {
+        width: 100%;
+    }
+}

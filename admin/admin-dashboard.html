@@ -288,16 +288,25 @@
                 <section id="customerSection" class="admin-section">
                     <div class="dashboard-card">
                         <h3>Customer Management</h3>
-                        <input type="text" id="customerSearch" placeholder="Search customers by name or email...">
-                        <select id="statusFilter">
-                            <option value="all">All Customers</option>
-                            <option value="active">Active Customers</option>
-                            <option value="inactive">Inactive Customers</option>
-                        </select>
-                        <button id="exportCustomersBtn" class="activate-btn">
-                            <i class="fas fa-file-excel"></i>
-                            Export Customers
-                        </button>
+
+                        <!-- CUSTOMER SEARCH, FILTER & EXPORT -->
+
+                        <div class="customer-controls">
+
+                            <input type="text" id="customerSearch" placeholder="Search customers by name or email...">
+
+                            <select id="statusFilter">
+                                <option value="all">All Customers</option>
+                                <option value="active">Active Customers</option>
+                                <option value="inactive">Inactive Customers</option>
+                            </select>
+
+                            <button id="exportCustomersBtn" class="activate-btn">
+                                <i class="fas fa-file-excel"></i>
+                                Export Customers
+                            </button>
+
+                        </div>
                         <div class="customer-table-wrapper">
 
                             <table class="customer-table">
@@ -323,10 +332,44 @@
                 </section>
                 <!-- ENQUIRY MANAGEMENT SECTION -->
                 <section id="enquirySection" class="admin-section">
+                    <!-- ENQUIRY SUMMARY CARDS -->
+
+                    <div class="enquiry-summary">
+
+                        <div class="enquiry-summary-card">
+                            <h3>Total Enquiries</h3>
+                            <h2 id="totalEnquiriesCount">0</h2>
+                        </div>
+
+                        <div class="enquiry-summary-card">
+                            <h3>New Enquiries</h3>
+                            <h2 id="newEnquiriesCount">0</h2>
+                        </div>
+
+                        <div class="enquiry-summary-card">
+                            <h3>Completed Enquiries</h3>
+                            <h2 id="completedEnquiriesCount">0</h2>
+                        </div>
+
+                    </div>
 
                     <div class="dashboard-card">
 
                         <h3>Enquiry Management</h3>
+                        <!-- ENQUIRY SEARCH & FILTER -->
+
+                        <div class="enquiry-controls">
+
+                            <input type="text" id="enquirySearch" placeholder="Search by name, email or phone...">
+
+                            <select id="enquiryStatusFilter">
+                                <option value="all">All Enquiries</option>
+                                <option value="new">New</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="completed">Completed</option>
+                            </select>
+
+                        </div>
 
                         <div class="customer-table-wrapper">
 
