@@ -357,7 +357,41 @@
                     </div>
 
                 </section>
+                <!-- ENQUIRY DETAILS MODAL -->
 
+                <div id="enquiryModal" class="enquiry-modal">
+
+                    <div class="enquiry-modal-content">
+
+                        <div class="enquiry-modal-header">
+                            <h2>Enquiry Details</h2>
+                            <span class="close-enquiry-modal" onclick="closeEnquiryModal()">&times;</span>
+                        </div>
+
+                        <div class="enquiry-modal-body">
+
+                            <p><strong>Name:</strong> <span id="modalEnquiryName"></span></p>
+
+                            <p><strong>Email:</strong> <span id="modalEnquiryEmail"></span></p>
+
+                            <p><strong>Phone:</strong> <span id="modalEnquiryPhone"></span></p>
+
+                            <p><strong>Subject:</strong> <span id="modalEnquirySubject"></span></p>
+
+                            <p><strong>Message:</strong></p>
+                            <div id="modalEnquiryMessage"></div>
+
+                            <p><strong>Status:</strong> <span id="modalEnquiryStatus"></span></p>
+
+                        </div>
+
+                        <div class="enquiry-modal-footer">
+                            <button onclick="closeEnquiryModal()">Close</button>
+                        </div>
+
+                    </div>
+
+                </div>
             </main>
 
             <a href="../index.html" class="back-link">Back to Website</a>

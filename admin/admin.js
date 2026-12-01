@@ -1172,7 +1172,12 @@ async function loadEnquiries(token) {
                     <td>${enquiry.message || "N/A"}</td>
                     <td>${enquiryDate}</td>
                     <td>${enquiry.status || "new"}</td>
-                    <td>Enquiry received</td>
+                    <td>
+    <button class="view-enquiry-btn"
+        onclick="viewEnquiry('${enquiry._id}')">
+    <i class="fas fa-eye"></i> View
+</button>
+</td>
                 </tr>
             `;
 
@@ -1187,6 +1192,72 @@ async function loadEnquiries(token) {
         `;
 
     }
+}
+
+// VIEW ENQUIRY DETAILS
+
+function viewEnquiry(enquiryId) {
+
+    const token = sessionStorage.getItem("authToken");
+
+    fetch(`${API_URL}/api/enquiries`, {
+        method: "GET",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Unable to load enquiry details.");
+            }
+            return response.json();
+        })
+        .then(data => {
+
+            const enquiry = data.enquiries.find(
+                item => item._id === enquiryId
+            );
+
+            if (!enquiry) {
+                alert("Enquiry not found.");
+                return;
+            }
+
+            document.getElementById("modalEnquiryName").textContent =
+                enquiry.name || "N/A";
+
+            document.getElementById("modalEnquiryEmail").textContent =
+                enquiry.email || "N/A";
+
+            document.getElementById("modalEnquiryPhone").textContent =
+                enquiry.phone || "N/A";
+
+            document.getElementById("modalEnquirySubject").textContent =
+                enquiry.subject || "N/A";
+
+            document.getElementById("modalEnquiryMessage").textContent =
+                enquiry.message || "N/A";
+
+            document.getElementById("modalEnquiryStatus").textContent =
+                enquiry.status || "New";
+
+            document.getElementById("enquiryModal").style.display = "flex";
+
+        })
+        .catch(error => {
+            alert(error.message);
+            console.error(error);
+        });
+
+}
+
+
+// CLOSE ENQUIRY MODAL
+
+function closeEnquiryModal() {
+
+    document.getElementById("enquiryModal").style.display = "none";
+
 }
 
 

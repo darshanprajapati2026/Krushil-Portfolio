@@ -656,7 +656,7 @@ button {
    DASHBOARD ANALYTICS CARDS
 ============================== */
 
-.analytics-card {
+/* .analytics-card {
     width: 100%;
     background: #ffffff;
     border: 1px solid #e5eaf0;
@@ -671,19 +671,19 @@ button {
     color: #263445;
     font-size: 18px;
     margin: 0 0 20px;
-}
+} */
 
 /* CHART CONTAINER */
 
-.chart-container {
+/* .chart-container {
     position: relative;
     width: 100%;
     height: 350px;
-}
+} */
 
 /* RESPONSIVE CHARTS */
 
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
     .analytics-card {
         padding: 18px;
     }
@@ -691,4 +691,114 @@ button {
     .chart-container {
         height: 280px;
     }
+} */
+
+/* ENQUIRY DETAILS MODAL */
+
+.enquiry-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.enquiry-modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.enquiry-modal-header {
+    background: #174a7e;
+    color: #ffffff;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.enquiry-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.close-enquiry-modal {
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.enquiry-modal-body {
+    padding: 25px;
+    color: #263445;
+}
+
+.enquiry-modal-body p {
+    margin: 0 0 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#modalEnquiryMessage {
+    background: #f4f6f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.enquiry-modal-footer {
+    padding: 15px 25px;
+    text-align: right;
+    border-top: 1px solid #e5eaf0;
+}
+
+.enquiry-modal-footer button {
+    background: #174a7e;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.enquiry-modal-footer button:hover {
+    background: #0f355c;
+}
+
+/* VIEW ENQUIRY BUTTON */
+
+.view-enquiry-btn {
+    background: #1769aa;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.view-enquiry-btn:hover {
+    background: #0f4f85;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(23, 105, 170, 0.2);
+}
+
+.view-enquiry-btn i {
+    margin-right: 6px;
 }
