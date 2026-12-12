@@ -1240,3 +1240,10 @@ img {
     margin: 10px 0;
     font-size: 14px;
 }
+
+/* Only Employee Management System card */
+.ems-card {
+    width: 550px;
+    max-width: 100%;
+    margin: 20px auto;
+}
