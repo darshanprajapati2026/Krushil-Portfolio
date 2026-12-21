@@ -3,7 +3,7 @@
 
 Welcome to my personal portfolio website!
 
-I am **Darshan Prajapati**, a Junior Full-Stack Developer interested in building responsive, user-friendly and functional web applications.
+I am **Darshan Prajapati**, a Full-Stack Developer interested in building responsive, user-friendly and functional web applications.
 
 This portfolio showcases my technical skills, projects, development experience and contact information.
 
