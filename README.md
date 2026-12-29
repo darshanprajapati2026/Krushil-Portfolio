@@ -55,13 +55,13 @@ This portfolio showcases my technical skills, projects, development experience a
 ![Admin Dashboard](screenshots/admin-dashboard-page(c).png)
 
 ### Customer Management
-![Customer Management](screenshots/customermanagement-page.png)
+![Customer Management](screenshots/CustomerManagement-Page(a).png)
 
 ### Demo-Customer-List
 ![Demo Customer List](screenshots/demo-customer-list-page.png)
 
 ### Enquiry Management
-![Enquiry Management](screenshots/enquirymanagement-page.png)
+![Enquiry Management](screenshots/EnquiryManagement-Page(a).png)
 
 ### Change Password
 ![Change Password](screenshots/password-page.png)
