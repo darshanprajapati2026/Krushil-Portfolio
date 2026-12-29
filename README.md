@@ -30,26 +30,48 @@ This portfolio showcases my technical skills, projects, development experience a
 ### Home
 ![Home](screenshots/home-page.png)
 
-### About
+### About Me
 ![About](screenshots/about-page.png)
 
+### My Services
+![Services](screenshots/services-page.png)
+
+### My Demo Projects
+![Projects](screenshots/projects-pages.png)
+
+### Contact Me
+![Contact](screenshots/contact-page.png)
+
 ### Admin Login
-![Admin Login](screenshots/home-page.png)
+![Admin Login](screenshots/admin-login-page.png)
 
-### Admin Dashboard
-![Admin Dashboard](screenshots/dashboard-page(a).png)
+### Admin Dashboard-A
+![Admin Dashboard](screenshots/admin-dashboard-page(a).png)
 
-### Admin Dashboard
-![Admin Dashboard](screenshots/dashboard-page(b).png)
+### Admin Dashboard-B
+![Admin Dashboard](screenshots/admin-dashboard-page(b).png)
 
-### Employee List
-![Employee List](screenshots/employee-list-page.png)
+### Admin Dashboard-C
+![Admin Dashboard](screenshots/admin-dashboard-page(c).png)
 
-### Add / Edit Employee
-![Add or Edit Employee](screenshots/add-employee-page.png)
+### Customer Management
+![Customer Management](screenshots/customermanagement-page.png)
+
+### Demo-Customer-List
+![Demo Customer List](screenshots/demo-customer-list-page.png)
+
+### Enquiry Management
+![Enquiry Management](screenshots/enquirymanagement-page.png)
+
+### Change Password
+![Change Password](screenshots/password-page.png)
 
 ### Admin Profile
 ![Admin Profile](screenshots/admin-profile-page.png)
+
+### Dark Theme
+![Dark Theme](screenshots/dark-theme-page.png)
+
 ## 🛠️ Technologies Used
 
 - HTML5
