@@ -23,6 +23,30 @@ This portfolio showcases my technical skills, projects, development experience a
 - WhatsApp contact integration
 - Admin authentication and management functionality
 
+## Screenshots
+
+> Add your project screenshots to the `screenshots/` folder in this repository. Keep the filenames below or update the paths to match your actual image filenames.
+
+### Home
+![Home](screenshots/home-page.png)
+
+### Admin Login
+![Admin Login](screenshots/home-page.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/dashboard-page(a).png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/dashboard-page(b).png)
+
+### Employee List
+![Employee List](screenshots/employee-list-page.png)
+
+### Add / Edit Employee
+![Add or Edit Employee](screenshots/add-employee-page.png)
+
+### Admin Profile
+![Admin Profile](screenshots/admin-profile-page.png)
 ## 🛠️ Technologies Used
 
 - HTML5
