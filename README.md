@@ -30,6 +30,9 @@ This portfolio showcases my technical skills, projects, development experience a
 ### Home
 ![Home](screenshots/home-page.png)
 
+### About
+![About](screenshots/about-page.png)
+
 ### Admin Login
 ![Admin Login](screenshots/home-page.png)
 
