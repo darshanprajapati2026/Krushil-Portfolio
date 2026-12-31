@@ -2,7 +2,7 @@
 
 I am **Darshan Prajapati**, a Full-Stack Developer interested in building responsive, user-friendly and functional web applications.
 
-This portfolio showcases my technical skills, projects, development experience and contact information.
+This portfolio showcases my technical skills, projects, development experience.
 
 ## 🌐 Live Website
 
