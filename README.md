@@ -118,4 +118,4 @@ Junior Full-Stack Developer
 
 ## 📄 License
 
-This project is created for personal portfolio and learning purposes.
+This project is created for learning purposes.
