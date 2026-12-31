@@ -1,7 +1,4 @@
-# Krushil-Portfolio
-# Krushil Portfolio – Personal Developer Portfolio
-
-Welcome to my personal portfolio website!
+# Krushil Web Services – Portfolio Website
 
 I am **Darshan Prajapati**, a Full-Stack Developer interested in building responsive, user-friendly and functional web applications.
 
@@ -9,7 +6,7 @@ This portfolio showcases my technical skills, projects, development experience a
 
 ## 🌐 Live Website
 
-[Visit My Portfolio](https://krushilwebservices.in)
+[Visit Portfolio](https://krushilwebservices.in)
 
 ## 🚀 Features
 
