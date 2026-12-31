@@ -36,9 +36,6 @@ This portfolio showcases my technical skills, project and development experience
 ### My Demo Projects
 ![Projects](screenshots/projects-pages.png)
 
-### Contact Me
-![Contact](screenshots/contact-page.png)
-
 ### Admin Login
 ![Admin Login](screenshots/admin-login-page.png)
 
